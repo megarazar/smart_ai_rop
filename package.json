@@ -1,0 +1,15 @@
+{
+  "name": "smart-ai-rop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.17" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/cli.mjs serve",
+    "sync": "node --env-file-if-exists=.env src/cli.mjs sync",
+    "report": "node --env-file-if-exists=.env src/cli.mjs report",
+    "telegram:chats": "node --env-file-if-exists=.env src/cli.mjs telegram-chats",
+    "score": "node --env-file-if-exists=.env src/cli.mjs score",
+    "test": "node --test"
+  }
+}

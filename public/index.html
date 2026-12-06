@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Дашборд продаж · ИИ РОП</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">К сводке</a>
+  <header class="header">
+    <div class="shell header__inner">
+      <a class="brand" href="/" aria-label="ИИ РОП, главная">
+        <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        ИИ РОП
+      </a>
+      <nav class="navigation" aria-label="Разделы дашборда" id="navigation" hidden>
+        <a href="#pipeline">Воронка</a>
+        <a href="#quality">Качество</a>
+        <a href="#managers">Команда</a>
+        <a href="#attention">Сделки</a>
+      </nav>
+      <span class="source" id="source" hidden></span>
+    </div>
+  </header>
+
+  <main class="shell main" id="main">
+    <div class="overview">
+      <div>
+        <h1>Дашборд продаж</h1>
+        <p class="meta" id="freshness" hidden></p>
+      </div>
+      <form class="date-form" id="date-form" aria-label="Период отчёта" hidden>
+        <label for="from">Начало периода
+          <input type="date" id="from" name="from" required>
+        </label>
+        <label for="to">Конец периода
+          <input type="date" id="to" name="to" required>
+        </label>
+        <button id="submit" type="submit">Показать</button>
+      </form>
+    </div>
+    <p class="feedback" id="loading" role="status">Загружаем сводку…</p>
+    <div class="feedback feedback--error" id="error-box" hidden>
+      <p id="error" role="alert"></p>
+      <button class="button-secondary" id="retry" type="button">Повторить</button>
+    </div>
+    <noscript><p class="feedback">Включите JavaScript в браузере, чтобы открыть сводку.</p></noscript>
+    <div class="feedback" id="unsynced" hidden>Данные появятся после первой успешной синхронизации с CRM.</div>
+
+    <div id="dashboard" hidden>
+      <section class="summary" aria-labelledby="summary-heading">
+        <div class="section-title">
+          <h2 id="summary-heading">Итоги за период</h2>
+          <p id="period" aria-live="polite"></p>
+        </div>
+        <dl class="metrics" id="metrics"></dl>
+        <p class="metric-note" id="coverage" hidden></p>
+      </section>
+
+      <div class="analysis">
+        <section class="panel" id="pipeline" aria-labelledby="pipeline-heading">
+          <div class="panel__heading">
+            <h2 id="pipeline-heading">Открытые сделки по этапам</h2>
+            <p id="pipeline-note">Текущее состояние воронки, независимо от периода.</p>
+          </div>
+          <div class="panel__body" id="stages"></div>
+        </section>
+
+        <section class="panel" id="quality" aria-labelledby="quality-heading">
+          <div class="panel__heading">
+            <h2 id="quality-heading">Качество общения</h2>
+            <p>Оценки по материалам за выбранный период.</p>
+          </div>
+          <div class="panel__body" id="quality-content"></div>
+        </section>
+      </div>
+
+      <section class="panel" id="managers" aria-labelledby="managers-heading">
+        <div class="panel__heading">
+          <h2 id="managers-heading">Команда</h2>
+          <p>Сделки и разборы по менеджерам за период. Колонка «Открытые сейчас» показывает текущие сделки.</p>
+        </div>
+        <div id="manager-content"></div>
+      </section>
+
+      <section class="panel" id="attention" aria-labelledby="attention-heading">
+        <div class="panel__heading">
+          <h2 id="attention-heading">Давно без обновлений</h2>
+          <p id="attention-note">Дата показывает последнее обновление карточки CRM.</p>
+        </div>
+        <div id="attention-content"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
